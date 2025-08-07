@@ -1,0 +1,19 @@
+src/
+├── assets/             # Icon, gambar, font, dll
+├── components/         # Reusable UI components (Button, Modal, Table, dll)
+├── features/           # Modular fitur (user, products, orders, dll)
+│   └── user/
+│       ├── components/
+│       ├── pages/
+│       ├── services/
+│       └── userSlice.ts
+├── layouts/            # Layouts: AuthLayout, DashboardLayout, dll
+├── pages/              # Routing utama (jika pakai react-router)
+├── routes/             # Route config (role-based, protected)
+├── services/           # API services (axios instance, hooks)
+├── stores/             # Global store (Redux, Zustand, Jotai, dll)
+├── hooks/              # Custom hooks
+├── utils/              # Helper & utility functions
+├── constants/          # Konstanta seperti ENUM, roles, URL, color palette
+├── types/              # TypeScript interfaces dan types
+└── App.tsx
