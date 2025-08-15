@@ -1,13 +1,9 @@
 import { type FC } from "react";
+import { RouterProvider } from "react-router";
+import { routes } from "@/routes";
 
 const App: FC = () => {
-  return (
-    <p>
-      Lorem ipsum dolor sit amet consectetur adipisicing elit. Porro dolor harum
-      consectetur asperiores in, a, est debitis dicta sit consequatur neque! Nam
-      cupiditate odio quidem esse voluptates cum nobis temporibus!
-    </p>
-  );
+  return <RouterProvider router={routes} />;
 };
 
 export default App;

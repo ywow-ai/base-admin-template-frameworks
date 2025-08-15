@@ -1,1 +1,14 @@
 @import "tailwindcss";
+@import "../fonts/google-sans-code/google-sans-code.css";
+
+* {
+  @apply outline-0;
+}
+
+body {
+  font-family: "Google Sans Code", monospace;
+}
+
+a {
+  text-underline-offset: 2px;
+}
