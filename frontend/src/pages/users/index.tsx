@@ -41,8 +41,8 @@ const Users: FC = () => {
   });
 
   return (
-    <div>
-      <span>Users</span>
+    <div className="gap-4">
+      <span className="font-semibold">Users</span>
       <table>
         <thead>
           {table.getHeaderGroups().map((headerGroup) => (

@@ -1,6 +1,7 @@
+import { client } from "@/services/api";
 import { authStore } from "@/stores/auth-store";
-import type { FC } from "react";
-import { Link, NavLink, Outlet } from "react-router";
+import type { FC, MouseEventHandler } from "react";
+import { Link, NavLink, Outlet, useNavigate } from "react-router";
 
 type NavItem = {
   name: string;
@@ -23,6 +24,14 @@ const navItems: (NavItem & { subItems?: NavItem[] })[] = [
 
 const Layouts: FC = () => {
   const { authData } = authStore();
+  const navigate = useNavigate();
+  const { clearAuthData } = authStore();
+
+  const handleLogout: MouseEventHandler<HTMLButtonElement> = async () => {
+    await client.post("/api/logout");
+    clearAuthData();
+    navigate("/login");
+  };
 
   return (
     <div className="container mx-auto flex flex-col gap-2">
@@ -35,7 +44,13 @@ const Layouts: FC = () => {
             {authData?.email ?? "email-not-found"}
           </span>
           <span>|</span>
-          <span className="underline decoration-1">logout</span>
+          <button
+            type="button"
+            className="underline decoration-1 cursor-pointer"
+            onClick={handleLogout}
+          >
+            logout
+          </button>
         </div>
       </header>
       <div className="flex">
@@ -70,7 +85,7 @@ const Layouts: FC = () => {
                     {nav.name}
                   </NavLink>
                 </li>
-              ),
+              )
             )}
           </ul>
         </aside>

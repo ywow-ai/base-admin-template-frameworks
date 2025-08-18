@@ -1,12 +1,11 @@
 import { create } from "zustand";
 
-type AuthState = {
+export type AuthState = {
   id: number;
-  username: string;
   name: string;
   email: string;
-  role: string;
-  avatar?: string | null;
+  unit_id?: number | null;
+  role_id?: number | null;
   created_at: string;
   updated_at: string;
 };
