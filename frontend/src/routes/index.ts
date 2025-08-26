@@ -1,5 +1,5 @@
 import { lazy } from "react";
-import { createBrowserRouter, redirect } from "react-router";
+import { createBrowserRouter, replace } from "react-router";
 import { routeResolver } from "@/utils/route-resolver";
 import authRoutes from "@/routes/auth-routes";
 import protectedRoutes from "@/routes/protected-routes";
@@ -15,12 +15,10 @@ export const routes = createBrowserRouter([
       try {
         const response = await client.get<AuthState>("/api/me");
         if (response.data) {
-          return redirect("/");
+          return replace("/");
         }
         return null;
-      } catch (error) {
-        console.error(error);
-      }
+      } catch (error) {}
     },
     HydrateFallback: Fallback,
   },
@@ -36,8 +34,7 @@ export const routes = createBrowserRouter([
         authStore.getState().setAuthData(response.data);
         return null;
       } catch (error) {
-        console.error(error);
-        return redirect("/login");
+        return replace("/login");
       }
     },
     HydrateFallback: Fallback,
